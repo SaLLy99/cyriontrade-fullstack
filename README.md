@@ -3,7 +3,7 @@
 ## How to Run
 
 ```
-git clone https://github.com/cyriontrader/cyriontrade-fullstack.git
+git clone https://github.com/pumapulse-inc/cyriontrade-fullstack.git
 cd server && npm install && npm run dev
 cd ../client && npm install && npm start
 ```
