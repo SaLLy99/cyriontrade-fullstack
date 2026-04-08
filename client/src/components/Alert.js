@@ -92,20 +92,17 @@ const Alert = () => {
       anchorOrigin={{ vertical: "top", horizontal: "right" }}
       className={classes.snackbar}
     >
-      <MuiAlert
-        onClose={handleCloseAlert}
-        elevation={10}
-        variant="filled"
-        severity={alert.type}
-        style={{
-          color: '#fff'
-        }}
-        classes={{
-          action: 'custom-alert-action'
-        }}
-      >
-        {alert.message}
-      </MuiAlert>
+      {/* Wrapping MuiAlert in a div to mitigate findDOMNode deprecation warning in StrictMode */}
+      <div>
+        <MuiAlert
+          onClose={handleCloseAlert}
+          elevation={10}
+          variant="filled"
+          severity={alert.type}
+        >
+          {alert.message}
+        </MuiAlert>
+      </div>
     </Snackbar>
   );
 };

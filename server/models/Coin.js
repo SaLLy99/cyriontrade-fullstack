@@ -54,11 +54,15 @@ class Coin {
       const { data } = await axios.get(url);
       return data;
     } catch (error) {
-      if (error.response?.status === 404) {
-        throw new Error('Coin not found');
-      }
-      console.error('Error fetching coin:', error.message);
-      throw new Error('Failed to fetch coin details');
+      const status = error.response?.status;
+      const message = error.response?.data?.error || error.message;
+      
+      console.error(`[Coin Model] Error fetching coin (${coinId}):`, { status, message });
+      
+      if (status === 404) throw new Error('Coin not found');
+      if (status === 429) throw new Error('CoinGecko Rate limit exceeded. Please wait a moment.');
+      
+      throw new Error(message || 'Failed to fetch coin details');
     }
   }
 
@@ -78,8 +82,13 @@ class Coin {
       const { data } = await axios.get(url);
       return data;
     } catch (error) {
-      console.error('Error fetching chart data:', error.message);
-      throw new Error('Failed to fetch chart data');
+      const status = error.response?.status;
+      const message = error.response?.data?.error || error.message;
+
+      console.error(`[Coin Model] Error fetching chart data (${coinId}):`, { status, message });
+
+      if (status === 429) throw new Error('Rate limit exceeded. Try again in a minute.');
+      throw new Error(message || 'Failed to fetch chart data');
     }
   }
 
